@@ -53,4 +53,35 @@ describe('App', () => {
     const card = (await screen.findByText('Wall angels')).closest('section')!;
     expect(card).toHaveTextContent('2×');
   });
+
+  it('picking an already-logged day loads its values, so Uložit keeps the untouched ones', () => {
+    localStorage.setItem(
+      'telo:v1',
+      JSON.stringify({
+        version: 1,
+        entries: [
+          { date: '2026-01-10', wallGapCm: 6, wallAngels: 8, hollowHoldSec: 30, wallHoldSec: 60, energy: 4 },
+          { date: '2026-01-11', wallGapCm: 2, wallAngels: 20, hollowHoldSec: 90, wallHoldSec: 120, energy: 2 },
+        ],
+      }),
+    );
+    render(<App />);
+
+    fireEvent.change(screen.getByLabelText('Datum'), { target: { value: '2026-01-10' } });
+    const angels = screen.getByText('Wall angels (opakování)').parentElement!.querySelector('.stepper__value');
+    expect(angels).toHaveTextContent(/^8$/);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Zvýšit Wall angels (opakování)' }));
+    fireEvent.click(screen.getByRole('button', { name: /Uložit/ }));
+
+    const saved = JSON.parse(localStorage.getItem('telo:v1')!).entries;
+    expect(saved.find((e: { date: string }) => e.date === '2026-01-10')).toEqual({
+      date: '2026-01-10',
+      wallGapCm: 6,
+      wallAngels: 9,
+      hollowHoldSec: 30,
+      wallHoldSec: 60,
+      energy: 4,
+    });
+  });
 });
