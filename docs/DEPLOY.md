@@ -4,6 +4,8 @@ Goal: `telo.dravec.org`, private to Pavol, login = one tap with a passkey (no
 copy-pasting email codes). Data note: entries and photos live in the browser's
 local storage on the device — the hosting only serves the app code.
 
+Now (8 Dec 2026): the GitHub Action deploys to `telo.pages.dev`; the domain and Access steps below are not done yet.
+
 ## Why Google as the Access identity provider
 
 Cloudflare Access has no native passkey login; its built-in option is email OTP
@@ -15,7 +17,7 @@ fingerprint → in". Same $0, no codes.
 
 1. **Pages project**: Workers & Pages → Create → Pages → connect the
    `Chartres/QuantifiedSelf` repo → build command `npm run build`, output `dist`,
-   production branch `master`. (Or skip repo-connect and use the GitHub Action in
+   production branch `main`. (Or skip repo-connect and use the GitHub Action in
    `.github/workflows/deploy.yml` — it needs `CLOUDFLARE_API_TOKEN` +
    `CLOUDFLARE_ACCOUNT_ID` repo secrets.)
 2. **Domain**: Pages project → Custom domains → `telo.dravec.org` (zone already on CF).

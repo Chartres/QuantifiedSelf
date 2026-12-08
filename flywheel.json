@@ -12,7 +12,7 @@
   "track": "pet",
   "template": "web-static",
   "stack": "Vite+React19+TS, plain CSS, localStorage + IndexedDB (photos), no backend",
-  "deploy_target": "GH Pages (private use)",
+  "deploy_target": "Cloudflare Pages (telo.pages.dev, private use)",
   "stage": "building",
   "stage_entered": "2026-07-07",
   "stage_confidence": "confirmed",
@@ -23,7 +23,8 @@
   "natural_frequency": "daily",
   "north_star": "wall-test gap 0 cm by 2026-09-30",
   "links": {
-    "repo": "https://github.com/Chartres/QuantifiedSelf"
+    "repo": "https://github.com/letokruh/QuantifiedSelf",
+    "live": "https://telo.pages.dev"
   },
   "decisions": [],
   "tags": [
