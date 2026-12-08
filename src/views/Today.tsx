@@ -6,7 +6,8 @@ import { Stepper } from '../components/Stepper';
 
 type TodayProps = {
   entries: Entry[];
-  onSave: (entry: Entry) => void;
+  /** Returns false when the entry could not be stored. */
+  onSave: (entry: Entry) => boolean;
 };
 
 const ENERGY_LEVELS: { value: 1 | 2 | 3 | 4 | 5; label: string }[] = [
@@ -56,7 +57,7 @@ export function Today({ entries, onSave }: TodayProps) {
   };
 
   const handleSave = () => {
-    onSave({ date, wallGapCm, wallAngels, hollowHoldSec, wallHoldSec, energy });
+    if (!onSave({ date, wallGapCm, wallAngels, hollowHoldSec, wallHoldSec, energy })) return;
     setSaved(true);
     setTimeout(() => setSaved(false), 1800);
   };

@@ -36,9 +36,8 @@ function openDb(): Promise<IDBDatabase> {
   });
 }
 
-/** No-op (resolves without saving) when IndexedDB is unavailable — never throws. */
+/** Rejects when the photo could not be stored (no IndexedDB, quota, write error), so the caller can say so. */
 export async function savePhoto(monthKey: string, blob: Blob): Promise<void> {
-  if (!isIndexedDbAvailable()) return;
   const db = await openDb();
   await new Promise<void>((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readwrite');
