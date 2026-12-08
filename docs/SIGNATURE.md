@@ -7,7 +7,7 @@ their origin live in his private health plan; this public file names the method 
 
 Tělo was built in one day (7 Jul 2026, commit 886e439), before the signature standard. Three
 things in it go beyond a generic habit tracker; they are listed as `live` and pending his review.
-Two new moves are proposed below; none of them is built.
+Three new moves are proposed below; none of them is built.
 
 ## Lineage
 
@@ -36,6 +36,7 @@ Two new moves are proposed below; none of them is built.
 | Fotka jednou za měsíc | One posture photo per month; any two months side by side (`src/views/Photos.tsx`) | Santorio | none | live, pending review |
 | Po termínu | See proposal 1 | Seneca, Letter 15; constitution II | `entry_saved` | proposed |
 | Olovnice | See proposal 2 | Kendall and Kendall | none | proposed |
+| Pohyb a energie | See proposal 3 | Santorio; constitution II | `entry_saved` | proposed |
 
 Metric: pet track, no analytics. The product record says the KPI is "his spine"; the honest
 measure is his own entries over time, which stay on his phone.
@@ -69,6 +70,20 @@ alignment unaided.
 - **Recommendation:** B. It is the reference physiotherapists use, and it makes two photos
   comparable at the cost of one line. C waits until B shows whether he reads the line.
 
+### Proposal 3: Pohyb a energie (movement and energy)
+
+Tělo logs energy 1–5 every day but not whether he trained, so the one link the log could test
+stays unread. Constitution II treats exercise as load-bearing; Santorio read his daily numbers
+against what he had done that day.
+
+- **Option A:** leave it. Cost: none.
+- **Option B:** one toggle on Dnes, "Pohyb dnes" (run, swim or the morning block), and on Trendy
+  the average energy on days with movement next to days without, once each side has 14 days.
+  No streak and no reminder. Cost: one optional field in `Entry`, one toggle, one line on Trendy,
+  tests for the 14-day threshold.
+- **Recommendation:** B, if he still logs. It adds one tap and tests, with his own data, a link
+  constitution II already assumes. The data stays on the phone.
+
 ## Visual signature
 
 Not decided. The look is a dark theme (`#0f1620`), a teal accent (`#4fd1c5`), system fonts and
@@ -90,4 +105,4 @@ Constitution articles that bind it: II, VIII.
 | 2026-07-05 | (health interview) | the goals Tělo tracks | origin in his private health plan; product record `proof` |
 | 2026-07-07 | (his own ask) | build it, and track it in the flywheel from the QuantifiedSelf repo | commit 886e439; product record notes |
 | 2026-10-25 | gate: building | KILL → maintain (pet, no kill clock) | product record |
-| open | proposals 1 and 2, the visual signature, and review of the three live moves | not yet reviewed | this draft |
+| open | proposals 1 to 3, the visual signature, and review of the three live moves | not yet reviewed | this draft |
