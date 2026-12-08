@@ -36,6 +36,7 @@ Journeys to eyeball:
 `docs/PERSONAS.md` lists Pavol's errands in the app as journeys (P1–P6). Selection rule: a
 feature is buildable only when it names the persona journey it serves and the step it
 improves; no match → it waits.
+`FOUNDER-CASES.md` lists his real situations with known right answers; sweeps and release candidates check them.
 
 ## Data
 Everything is local: entries in `localStorage` (`telo:v1`, versioned + tolerant parse), photos
