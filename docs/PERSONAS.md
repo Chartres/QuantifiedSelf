@@ -35,9 +35,8 @@ Pavol has just done the morning block and wants today's numbers in before the da
   4. Energie: tap 1–5.
   5. **Uložit** (thumb zone) → "Uloženo ✓".
 - **Done:** today's row is in `localStorage` (`telo:v1`) and Trendy shows it as Aktuálně.
-- **Watch for:** stepper defaults are computed when the number of entries changes, so a
-  second save on the same day does not refresh them; a corrupt or foreign `telo:v1` must
-  load as empty rather than crash (`storage.test.ts`).
+- **Watch for:** a corrupt or foreign `telo:v1` must load as empty rather than crash
+  (`storage.test.ts`).
 
 ## P2 · Backfilling a missed day
 
@@ -45,13 +44,12 @@ He skipped logging yesterday but did the exercises, and wants the series to stay
 
 - **Trigger:** a gap noticed the next day.
 - **Constraint:** must not overwrite fields of an existing day he did not touch.
-- **Journey (partial: `entries.test.ts` upsert merge cases):**
+- **Journey (`App.test.tsx` already-logged day, `entries.test.ts` upsert merge cases):**
   1. Dnes → **Datum**: pick yesterday.
   2. Set the values → **Uložit**.
 - **Done:** yesterday has its row; other dates are untouched.
-- **Watch for:** Uložit writes every field on the form, so on an already-logged day it
-  overwrites all five values with what the form shows; the merge only protects fields
-  absent from the entry.
+- **Watch for:** picking a date loads that day's logged values into the form (fields it
+  lacks fall back to the latest value), so Uložit only changes what he adjusted.
 
 ## P3 · Am I on track?
 
@@ -123,7 +121,7 @@ The product is parked; at its next gate Pavol (as operator) checks it still work
 | Persona | Journey | Where it runs |
 |---------|---------|---------------|
 | P1 Daily log | Dnes → Uložit → Trendy | `src/App.test.tsx` (partial) + eyeball |
-| P2 Backfill | Datum → Uložit, merge | `src/domain/entries.test.ts` (partial) |
+| P2 Backfill | Datum → Uložit, merge | `src/App.test.tsx`, `src/domain/entries.test.ts` |
 | P3 On track | Trendy cards vs goals | `src/App.test.tsx`, `src/domain/goals.test.ts` (partial) |
 | P4 Exercise form | Cvičení list + video | `src/App.test.tsx`, `src/domain/exercises.test.ts` (partial); shot `e2e/shots/cviceni.png` |
 | P5 Monthly photo | Fotky capture + compare | `src/domain/photos.test.ts` (partial) + manual monthly |

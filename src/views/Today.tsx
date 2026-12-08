@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import type { Entry } from '../domain/entries';
 import { latestValue } from '../domain/entries';
 import { todayISO } from '../domain/date';
@@ -17,27 +17,43 @@ const ENERGY_LEVELS: { value: 1 | 2 | 3 | 4 | 5; label: string }[] = [
   { value: 5, label: '5' },
 ];
 
+type FormValues = Required<Omit<Entry, 'date'>>;
+
+/** The day's logged values where it has them, else the latest logged value, so Uložit never
+ * replaces a stored value the user did not change. */
+function formValuesFor(entries: Entry[], date: string): FormValues {
+  const day = entries.find((e) => e.date === date);
+  return {
+    wallGapCm: day?.wallGapCm ?? (latestValue(entries, 'wallGapCm') as number | undefined) ?? 0,
+    wallAngels: day?.wallAngels ?? (latestValue(entries, 'wallAngels') as number | undefined) ?? 0,
+    hollowHoldSec:
+      day?.hollowHoldSec ?? (latestValue(entries, 'hollowHoldSec') as number | undefined) ?? 0,
+    wallHoldSec: day?.wallHoldSec ?? (latestValue(entries, 'wallHoldSec') as number | undefined) ?? 0,
+    energy:
+      day?.energy ?? (latestValue(entries, 'energy') as 1 | 2 | 3 | 4 | 5 | undefined) ?? 3,
+  };
+}
+
 export function Today({ entries, onSave }: TodayProps) {
   const [date, setDate] = useState(todayISO());
+  const [initial] = useState(() => formValuesFor(entries, date));
 
-  const defaults = useMemo(
-    () => ({
-      wallGapCm: (latestValue(entries, 'wallGapCm') as number | undefined) ?? 0,
-      wallAngels: (latestValue(entries, 'wallAngels') as number | undefined) ?? 0,
-      hollowHoldSec: (latestValue(entries, 'hollowHoldSec') as number | undefined) ?? 0,
-      wallHoldSec: (latestValue(entries, 'wallHoldSec') as number | undefined) ?? 0,
-      energy: (latestValue(entries, 'energy') as 1 | 2 | 3 | 4 | 5 | undefined) ?? 3,
-    }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [entries.length],
-  );
-
-  const [wallGapCm, setWallGapCm] = useState(defaults.wallGapCm);
-  const [wallAngels, setWallAngels] = useState(defaults.wallAngels);
-  const [hollowHoldSec, setHollowHoldSec] = useState(defaults.hollowHoldSec);
-  const [wallHoldSec, setWallHoldSec] = useState(defaults.wallHoldSec);
-  const [energy, setEnergy] = useState<1 | 2 | 3 | 4 | 5>(defaults.energy);
+  const [wallGapCm, setWallGapCm] = useState(initial.wallGapCm);
+  const [wallAngels, setWallAngels] = useState(initial.wallAngels);
+  const [hollowHoldSec, setHollowHoldSec] = useState(initial.hollowHoldSec);
+  const [wallHoldSec, setWallHoldSec] = useState(initial.wallHoldSec);
+  const [energy, setEnergy] = useState<1 | 2 | 3 | 4 | 5>(initial.energy);
   const [saved, setSaved] = useState(false);
+
+  const pickDate = (next: string) => {
+    const v = formValuesFor(entries, next);
+    setDate(next);
+    setWallGapCm(v.wallGapCm);
+    setWallAngels(v.wallAngels);
+    setHollowHoldSec(v.hollowHoldSec);
+    setWallHoldSec(v.wallHoldSec);
+    setEnergy(v.energy);
+  };
 
   const handleSave = () => {
     onSave({ date, wallGapCm, wallAngels, hollowHoldSec, wallHoldSec, energy });
@@ -54,7 +70,7 @@ export function Today({ entries, onSave }: TodayProps) {
         <input
           type="date"
           value={date}
-          onChange={(e) => setDate(e.target.value)}
+          onChange={(e) => pickDate(e.target.value)}
           className="field__input"
         />
       </label>
