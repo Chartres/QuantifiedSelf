@@ -1,0 +1,2 @@
+# gitleaks false positives for the flywheel-ci gate: one fingerprint per line, as the gate's
+# summary prints it. A real secret is removed and rotated, not listed here.

@@ -1,5 +1,5 @@
 # Flywheel Standard — canonical CI gate (Flywheel Standard §2).
-# The gate itself lives in the public repo Chartres/flywheel-ci (web-gate.yml). Every web
+# The gate itself lives in the public repo letokruh/flywheel-ci (web-gate.yml). Every web
 # product calls it, so the Ubuntu image, the Playwright install and the guards change there,
 # once, and reach every product on its next run (decided 7 Dec 2026, after the 26.04 move
 # broke Playwright 1.60 in every stamped copy). Changes to the gate go through a PR there;

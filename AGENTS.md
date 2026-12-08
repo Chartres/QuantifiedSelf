@@ -39,7 +39,10 @@ improves; no match → it waits.
 
 ## Data
 Everything is local: entries in `localStorage` (`telo:v1`, versioned + tolerant parse), photos
-in IndexedDB. No backend, no accounts, no network calls.
+in IndexedDB. No backend, no accounts, no network calls. So the hub template's analytics files
+(`src/platform/*`, `scripts/check-analytics.mjs`) are not vendored here: the gate's analytics
+guard would fail main on a bundle with no Supabase URL, and nothing here sends events. If a
+`copier update` proposes them, drop them again unless Pavol decides telo gets analytics.
 
 ## Legacy
 `legacy/gLocHistory.py` — 2014 Python 2 script, superseded, kept for reference only.
