@@ -32,6 +32,11 @@ Journeys to eyeball:
 3. "Fotky" — capture a posture photo, stored per month (IndexedDB); pick two months to compare
    side by side.
 
+## Personas
+`docs/PERSONAS.md` lists Pavol's errands in the app as journeys (P1–P6). Selection rule: a
+feature is buildable only when it names the persona journey it serves and the step it
+improves; no match → it waits.
+
 ## Data
 Everything is local: entries in `localStorage` (`telo:v1`, versioned + tolerant parse), photos
 in IndexedDB. No backend, no accounts, no network calls.
