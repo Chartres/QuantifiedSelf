@@ -5,6 +5,7 @@ export function Photos() {
   const [months, setMonths] = useState<string[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
   const [urls, setUrls] = useState<Record<string, string>>({});
+  const [saveFailed, setSaveFailed] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const refreshMonths = async () => {
@@ -39,7 +40,13 @@ export function Photos() {
 
   const handleFile = async (file: File) => {
     const monthKey = monthKeyFor();
-    await savePhoto(monthKey, file);
+    try {
+      await savePhoto(monthKey, file);
+    } catch {
+      setSaveFailed(true);
+      return;
+    }
+    setSaveFailed(false);
     if (urls[monthKey]) {
       URL.revokeObjectURL(urls[monthKey]);
       setUrls((prev) => {
@@ -82,6 +89,12 @@ export function Photos() {
           e.target.value = '';
         }}
       />
+
+      {saveFailed && (
+        <p className="notice" role="alert">
+          Fotku se nepodařilo uložit (úložiště prohlížeče je plné nebo nedostupné). Zkus to znovu.
+        </p>
+      )}
 
       {months.length === 0 && <p className="photos__empty">Zatím žádné fotky.</p>}
 

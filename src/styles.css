@@ -466,3 +466,14 @@ body {
   color: var(--color-text-muted);
   font-size: 0.85rem;
 }
+
+/* Storage problem notice (load or save failed) */
+.notice {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid #e0a84f;
+  background: #3a2c14;
+  color: var(--color-text);
+  line-height: 1.4;
+}

@@ -40,7 +40,8 @@ improves; no match → it waits.
 
 ## Data
 Everything is local: entries in `localStorage` (`telo:v1`, versioned + tolerant parse), photos
-in IndexedDB. No backend, no accounts, no network calls. So the hub template's analytics files
+in IndexedDB. A stored value that does not parse cleanly is copied to `telo:v1:corrupt:<ISO time>`
+before any write, and the app says so; failed saves show a notice. No backend, no accounts, no network calls. So the hub template's analytics files
 (`src/platform/*`, `scripts/check-analytics.mjs`) are not vendored here: the gate's analytics
 guard would fail main on a bundle with no Supabase URL, and nothing here sends events. If a
 `copier update` proposes them, drop them again unless Pavol decides telo gets analytics.

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
 
@@ -52,6 +52,44 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: /Trendy/ }));
     const card = (await screen.findByText('Wall angels')).closest('section')!;
     expect(card).toHaveTextContent('2×');
+  });
+
+  it('corrupt stored data: says so, keeps the original aside, and Uložit does not destroy it', () => {
+    localStorage.setItem('telo:v1', '{"entries":[{"date":"2026-01-10"');
+    render(<App />);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('nešly celé přečíst');
+    fireEvent.click(screen.getByRole('button', { name: /Uložit/ }));
+
+    const keptKey = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)!).find(
+      (k) => k.startsWith('telo:v1:corrupt:'),
+    );
+    expect(keptKey).toBeDefined();
+    expect(localStorage.getItem(keptKey!)).toBe('{"entries":[{"date":"2026-01-10"');
+  });
+
+  it('a failed save tells the user and does not show Uloženo', () => {
+    render(<App />);
+    const spy = vi.spyOn(globalThis.localStorage, 'setItem').mockImplementation(() => {
+      throw new Error('QuotaExceededError');
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Uložit/ }));
+    spy.mockRestore();
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Uložení se nepovedlo');
+    expect(screen.queryByText(/Uloženo/)).not.toBeInTheDocument();
+  });
+
+  it('a failed photo save tells the user', async () => {
+    // jsdom has no IndexedDB, so savePhoto cannot store the photo.
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /Fotky/ }));
+    await screen.findByRole('heading', { name: 'Fotky' });
+
+    const input = document.querySelector('.photos__file-input') as HTMLInputElement;
+    fireEvent.change(input, { target: { files: [new File(['x'], 'p.jpg', { type: 'image/jpeg' })] } });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Fotku se nepodařilo uložit');
   });
 
   it('picking an already-logged day loads its values, so Uložit keeps the untouched ones', () => {
