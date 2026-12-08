@@ -28,7 +28,7 @@ jobs:
   gate:
     # @v1: a moving tag on the latest v1.x.y; v2 arrives as a Dependabot PR (github-actions
     # ecosystem in .github/dependabot.yml) that runs the new gate here before it merges.
-    uses: Chartres/flywheel-ci/.github/workflows/web-gate.yml@v1
+    uses: letokruh/flywheel-ci/.github/workflows/web-gate.yml@v1
     secrets: inherit # the shared flywheel-core env: VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY
     # with:
     #   working-directory: app # if package.json is not at the repo root
