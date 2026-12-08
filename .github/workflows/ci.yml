@@ -12,7 +12,7 @@ name: CI
 # Minutes (docs/standards/runners.md): PRs and main only, so a branch push doesn't run twice.
 on:
   push:
-    branches: [main, master] # master: this repo's default branch until it is renamed to main
+    branches: [main]
   pull_request:
 # Per ref, and never cancel a run on main: one shared group let a PR push cancel main's
 # deploy (autoskola, Oct 2026). A newer push to a PR still supersedes the older run.
