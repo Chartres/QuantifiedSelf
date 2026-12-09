@@ -10,7 +10,7 @@ import { loadState, saveState } from './domain/storage';
 
 const LOAD_NOTICE = {
   kept:
-    'Uložené záznamy nešly celé přečíst. Původní data zůstala odložená v prohlížeči (klíč telo:v1:corrupt:…), nic se nepřepsalo.',
+    'Uložené záznamy nešly celé přečíst. Původní data jsou bezpečně odložená v tomto prohlížeči, nic se nepřepsalo.',
   unreadable:
     'Uložené záznamy nejde přečíst ani odložit. Aplikace je nepřepíše, ale nové záznamy se zatím neuloží.',
 };
