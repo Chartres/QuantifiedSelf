@@ -6,4 +6,6 @@ kind: web
 lang: cs
 license: MIT
 name: Tělo
+omit:
+- privacy-page
 slug: telo
