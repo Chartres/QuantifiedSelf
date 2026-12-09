@@ -59,6 +59,7 @@ describe('App', () => {
     render(<App />);
 
     expect(screen.getByRole('alert')).toHaveTextContent('nešly celé přečíst');
+    expect(screen.getByRole('alert').textContent).not.toContain('telo:v1');
     fireEvent.click(screen.getByRole('button', { name: /Uložit/ }));
 
     const keptKey = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)!).find(
